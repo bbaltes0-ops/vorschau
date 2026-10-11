@@ -108,6 +108,17 @@ body.bearbeiten .intro-edit{display:block;position:relative;z-index:1;padding:cl
 .status>span+span::before{content:"";position:absolute;left:0;top:50%;height:16px;margin-top:-8px;width:1px;background:var(--kupfer);opacity:.7}
 .status .sk{color:var(--kupfer)}
 .status b{font-weight:600}
+/* Lichtlauf: die vier Angaben treten nacheinander sanft hervor, dazu wandert ein feines Licht an der unteren Linie entlang */
+.status{position:relative}
+.status::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,transparent,#D9B98F 50%,transparent) no-repeat -52% 0/34% 100%;pointer-events:none}
+.status>span{transform-origin:50% 60%}
+body:not(.intro) .status>span{animation:stHervor 9s cubic-bezier(.45,0,.2,1) infinite}
+body:not(.intro) .status>span:nth-child(2){animation-delay:2.25s}
+body:not(.intro) .status>span:nth-child(3){animation-delay:4.5s}
+body:not(.intro) .status>span:nth-child(4){animation-delay:6.75s}
+body:not(.intro) .status::after{animation:stLauf 9s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes stHervor{0%,28%,100%{transform:none;color:inherit;text-shadow:none}7%,20%{transform:scale(1.1);color:var(--kupfer);text-shadow:0 0 18px rgba(172,132,91,.28)}}
+@keyframes stLauf{from{background-position:-52% 0}to{background-position:152% 0}}
 
 /* Bereiche und Buehne */
 .bereiche{list-style:none;margin:clamp(16px,2.6vh,28px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
@@ -465,8 +476,8 @@ body.bearbeiten .umbau-raster .bild{cursor:grab}
   </div>
 </main>
 
-<script src="assets/medien-data.js?v=20261010122855" onerror="this.remove()"></script>
-<script src="webseite/assets/editor.js?v=20261010122855"></script>
+<script src="assets/medien-data.js?v=20261011082856" onerror="this.remove()"></script>
+<script src="webseite/assets/editor.js?v=20261011082856"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script>
 (function(){
