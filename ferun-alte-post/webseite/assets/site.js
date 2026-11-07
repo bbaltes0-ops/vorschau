@@ -110,24 +110,34 @@
   }
 
   /* Tisch reservieren: Pop-up statt Seitenwechsel */
-  var TEL = '+49 162 230 82 14', MAIL = 'holger.brunk@ferun.de';
-  var pers = ''; for(var n = 1; n <= 10; n++) pers += '<option>' + n + '</option>';
+  var TEL = '+49 8056 270 99 80', MAIL = 'reservierung@ferun-alte-post.de';  /* Stand 6.11.2026 */
+  var pers = ''; for(var n = 1; n <= 6; n++) pers += '<option>' + n + '</option>';
   var rs = d.createElement('div'); rs.className = 'res'; rs.id = 'reservieren'; rs.setAttribute('role', 'dialog'); rs.setAttribute('aria-modal', 'true'); rs.setAttribute('aria-labelledby', 'res-titel');
   rs.innerHTML = '<div class="res-karte"><button type="button" class="res-zu caps" aria-label="Schließen">Schließen</button>' +
-    '<span class="caps eyebrow">FERUN Alte Post</span><h2 id="res-titel">Ein Tischerl für Euch.</h2>' +
+    '<span class="caps eyebrow">FERUN in der Alten Post</span><h2 id="res-titel">Ein Tischerl für Euch.</h2>' +
     '<p class="res-sub">Schreibt uns, wir melden uns mit einer Bestätigung. Lieber persönlich? <a href="tel:' + TEL.replace(/\s/g, '') + '">' + TEL + '</a></p>' +
     '<form class="formular" data-mail="' + MAIL + '" data-betreff="Tischreservierung" novalidate>' +
-    '<div class="feld"><label class="caps" for="p-datum">Datum</label><input id="p-datum" name="datum" type="date" required data-label="Datum"></div>' +
+    '<div class="feld"><label class="caps" for="p-datum">Datum</label><input id="p-datum" name="datum" type="date" min="2026-12-06" required data-label="Datum"></div>' +
     '<div class="feld"><label class="caps" for="p-zeit">Uhrzeit</label><input id="p-zeit" name="zeit" type="time" data-label="Uhrzeit"></div>' +
-    '<div class="feld"><label class="caps" for="p-pers">Personen</label><select id="p-pers" name="personen" data-label="Personen">' + pers + '<option>mehr als 10</option></select></div>' +
-    '<div class="feld"><label class="caps" for="p-wo">Wo</label><select id="p-wo" name="bereich" data-label="Wo"><option>Gasthaus</option><option>Kaminstube</option><option>Biergarten</option><option>Bar</option><option>Egal</option></select></div>' +
+    '<div class="feld"><label class="caps" for="p-pers">Personen</label><select id="p-pers" name="personen" data-label="Personen">' + pers + '<option>7 oder mehr</option></select></div>' +
+    '<div class="feld"><label class="caps" for="p-wo">Wo</label><select id="p-wo" name="bereich" data-label="Wo"><option>Egal</option><option>Tafelstube</option><option>Kaminstube</option><option>Vinothek</option><option>Bar</option></select></div>' +
     '<div class="feld"><label class="caps" for="p-name">Name</label><input id="p-name" name="name" autocomplete="name" required data-label="Name"></div>' +
     '<div class="feld"><label class="caps" for="p-kontakt">Telefon oder E-Mail</label><input id="p-kontakt" name="kontakt" autocomplete="email" required data-label="Kontakt"></div>' +
     '<div class="feld voll"><label class="caps" for="p-text">Wünsche (freiwillig)</label><textarea id="p-text" name="wunsch" data-label="Wünsche"></textarea></div>' +
+    '<p class="klein voll res-gruppe res-ruhe" hidden>Dienstag und Mittwoch ist Ruhetag. Wählt gern einen anderen Tag, oder wir melden uns mit einem Vorschlag.</p>' +
+    '<p class="klein voll res-gruppe res-sieben" hidden>Ab 7 Personen stimmen wir Euren Tisch gern persönlich mit Euch ab. Schickt uns die Anfrage, wir rufen zurück.</p>' +
     '<p class="klein fehler voll" hidden>Bitte Datum, Name und Telefon oder E-Mail angeben.</p>' +
     '<div class="voll"><button class="knopf voll" type="submit">Anfrage senden</button></div>' +
     '<p class="danke voll" hidden>Danke! Euer E-Mail-Programm öffnet sich mit der fertigen Anfrage – nur noch auf Senden drücken.</p></form></div>';
   d.body.appendChild(rs);
+  rs.querySelector('#p-datum').addEventListener('change', function(){ var t = this.value ? new Date(this.value + 'T12:00').getDay() : -1;
+    rs.querySelector('.res-ruhe').hidden = !(t === 2 || t === 3); });
+  rs.addEventListener('keydown', function(e){ if(e.key !== 'Tab') return;
+    var f = [].filter.call(rs.querySelectorAll('button,input,select,textarea,a[href]'), function(x){ return x.offsetParent !== null; });
+    if(!f.length) return; var a = f[0], z = f[f.length - 1];
+    if(e.shiftKey && d.activeElement === a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey && d.activeElement === z){ e.preventDefault(); a.focus(); } });
+  rs.querySelector('#p-pers').addEventListener('change', function(){ var g = this.value.indexOf('7') === 0;
+    rs.querySelector('.res-sieben').hidden = !g; rs.querySelector('form').dataset.betreff = g ? 'Tischanfrage ab 7 Personen' : 'Tischreservierung'; });
   var resVorher = null;
   var resAuf = function(){ resVorher = d.activeElement; rs.classList.add('offen'); d.body.style.overflow = 'hidden'; setTimeout(function(){ rs.querySelector('#p-datum').focus(); }, 60); };
   var resZu = function(){ rs.classList.remove('offen'); d.body.style.overflow = ''; if(resVorher) resVorher.focus(); };
@@ -141,7 +151,7 @@
   rs.addEventListener('click', function(e){ if(e.target === rs) resZu(); });
   addEventListener('keydown', function(e){ if(e.key === 'Escape' && rs.classList.contains('offen')) resZu(); });
 
-  /* Formulare ohne Server: fertige E-Mail an Holger */
+  /* Formulare ohne Server: fertige E-Mail an die Adresse im data-mail */
   [].forEach.call(d.querySelectorAll('form[data-mail]'), function(f){
     f.addEventListener('submit', function(e){
       e.preventDefault();
@@ -149,7 +159,7 @@
       var fehlt = felder.filter(function(x){ return x.required && !x.value.trim(); });
       var fe = f.querySelector('.fehler'); if(fe) fe.hidden = !fehlt.length;
       if(fehlt.length){ fehlt[0].focus(); return; }
-      var text = 'Grüß Gott,\n\n' + felder.map(function(x){ return (x.dataset.label || x.name) + ': ' + x.value.trim(); }).join('\n') + '\n';
+      var text = 'Grüß Gott,\n\n' + felder.map(function(x){ var w = x.value.trim(); if(x.type === 'date' && w){ var t = w.split('-'); w = t[2] + '.' + t[1] + '.' + t[0]; } return (x.dataset.label || x.name) + ': ' + w; }).join('\n') + '\n';
       location.href = 'mailto:' + f.dataset.mail + '?subject=' + encodeURIComponent(f.dataset.betreff || 'Anfrage') + '&body=' + encodeURIComponent(text);
       var dk = f.querySelector('.danke'); if(dk) dk.hidden = false;
     });
@@ -309,4 +319,13 @@ function hausZeichnen(img, danach){
   var setz = function(){ v.style.setProperty('--pos', r.value + '%'); };
   r.addEventListener('input', setz); setz();
 });
+})();
+
+/* v12: Reservieren-Leiste am Handy erscheint nach dem Startbild, verschwindet am Seitenende */
+(function(){
+  var l = document.querySelector('.handy-leiste'); if(!l) return;
+  document.body.classList.add('mit-leiste');
+  var tick = function(){ var unten = innerHeight + scrollY > document.documentElement.scrollHeight - 140;
+    l.classList.toggle('an', scrollY > innerHeight * .55 && !unten); };
+  addEventListener('scroll', tick, {passive:true}); addEventListener('resize', tick); tick();
 })();

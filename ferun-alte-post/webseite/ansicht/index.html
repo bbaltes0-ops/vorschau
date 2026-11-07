@@ -1,55 +1,60 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FERUN Alte Post · Webseite</title><meta name="robots" content="noindex">
+<title>FERUN in der Alten Post · Die Webseite</title><meta name="robots" content="noindex">
 <link rel="icon" href="../assets/logo/FERUN_08_Signet_Blatt_kupfer.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
-:root{--papier:#F6F5F1;--navy:#1B3C4A;--kupfer:#AC845B;--salbei:#C4CBC1;--linie:rgba(27,60,74,.14);--weich:#566C75}
+:root{--papier:#F6F5F1;--navy:#1B3D4A;--kupfer:#AC845B;--linie:rgba(27,61,74,.14);--weich:#566C75}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papier);color:var(--navy);font:15px/1.65 Montserrat,system-ui,sans-serif;padding:clamp(28px,6vw,80px) clamp(16px,5vw,64px)}
-.kopf{max-width:1240px;margin:0 auto clamp(30px,5vw,60px);display:grid;gap:18px;justify-items:center;text-align:center}
-.kopf img{width:clamp(150px,18vw,210px)}
-h1{font:400 clamp(34px,5vw,58px)/1.05 "Cormorant Garamond",Georgia,serif;margin:6px 0 0;text-wrap:balance}
-.kopf p{max-width:60ch;margin:0;color:var(--weich)}
-.raster{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.karte{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--linie);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-.karte:hover,.karte:focus-visible{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(27,60,74,.45)}
-.karte:focus-visible{outline:2px solid var(--kupfer);outline-offset:3px}
-.karte.salbei{background:var(--salbei)}
-.bild{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--linie);background:#E9ECE6}
-.bild img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.karte:hover .bild img{transform:scale(1.03)}
-.text{display:flex;flex-direction:column;gap:6px;padding:clamp(20px,2.4vw,30px);flex:1}
-.nr{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--kupfer)}
-b{font:400 clamp(30px,3vw,40px)/1 "Cormorant Garamond",Georgia,serif}
-em{font:italic 400 20px/1.3 "Cormorant Garamond",Georgia,serif}
-.lang{color:var(--weich);font-size:14px;margin-top:4px;flex:1}
-.karte.salbei .lang{color:#3D525A}
-.los{margin-top:14px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;align-self:flex-start;border-bottom:1px solid var(--kupfer);padding-bottom:3px}
-.gemeinsam{max-width:1240px;margin:clamp(34px,5vw,64px) auto 0;border-top:1px solid var(--linie);padding-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px 40px}
-.gemeinsam h2{font:400 26px/1.2 "Cormorant Garamond",Georgia,serif;margin:0}
-.gemeinsam ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--weich)}
-.gemeinsam li::before{content:"";display:inline-block;width:14px;height:1px;background:var(--kupfer);vertical-align:middle;margin-right:10px}
-.fuss{max-width:1240px;margin:28px auto 0;font-size:12px;color:var(--weich)}
-@media (max-width:900px){.raster{grid-template-columns:1fr}.gemeinsam{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.karte,.bild img{transition:none}}
+body{margin:0;background:var(--papier);color:var(--navy);font:15px/1.65 Montserrat,system-ui,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
+.caps{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.kupfer{color:var(--kupfer)}
+header{padding:clamp(34px,6vw,72px) 0 clamp(26px,4vw,44px);display:grid;gap:18px;justify-items:start}
+header img{width:clamp(150px,16vw,200px)}
+h1{font:400 clamp(40px,6vw,76px)/1.02 "Cormorant Garamond",Georgia,serif;margin:8px 0 0;text-wrap:balance}
+.intro{max-width:60ch;color:var(--weich);font-size:16px;margin:0}
+.knopf{display:inline-block;margin-top:8px;padding:15px 26px;background:var(--navy);color:var(--papier);text-decoration:none;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;transition:letter-spacing .4s}
+.knopf:hover,.knopf:focus-visible{letter-spacing:.3em}
+.bilder{display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,1fr);gap:clamp(14px,2.4vw,30px);align-items:end;margin:clamp(10px,2vw,20px) 0 clamp(50px,7vw,90px)}
+.bilder a{display:block;border:1px solid var(--linie);background:#fff;box-shadow:0 30px 50px -40px rgba(16,30,36,.5)}
+.bilder img{display:block;width:100%;height:auto}
+.bilder figcaption{margin-top:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--weich)}
+figure{margin:0}
+section{border-top:1px solid var(--kupfer);padding:22px 0 clamp(44px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:14px clamp(24px,5vw,72px)}
+h2{font:400 clamp(28px,3vw,40px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+section p{margin:0 0 14px;color:var(--weich)}
+.aufbau{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.aufbau li{border:1px solid var(--linie);padding:9px 14px;font-size:13px}
+.bes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.bes b{font:400 22px/1.2 "Cormorant Garamond",Georgia,serif;display:block;padding-bottom:6px;border-bottom:1px solid var(--linie);margin-bottom:8px}
+.bes p{margin:0;font-size:14px}
+.offen{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--weich)}
+.offen li::before{content:"";display:inline-block;width:14px;height:1px;background:var(--kupfer);vertical-align:middle;margin-right:12px}
+.schluss{text-align:center;padding:clamp(40px,6vw,70px) 0 clamp(50px,7vw,90px);border-top:1px solid var(--linie);display:grid;gap:16px;justify-items:center}
+footer{padding:0 0 30px;font-size:12px;color:var(--weich);text-align:center}
+@media (max-width:760px){.bilder{grid-template-columns:1fr 1fr}.bilder figure:first-child{grid-column:1/-1}.bilder figure:last-child{max-width:200px}
+  section{grid-template-columns:1fr}.bes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.knopf{transition:none}}
 </style></head><body>
-<header class="kopf"><img src="../assets/logo/FERUN_04_Quer_Blatt_farbig.svg" alt="FERUN Alte Post">
-  <h1>Die Webseite in drei Varianten.</h1>
-  <p>Inhalte und Bilder sind in allen drei Varianten gleich – sie unterscheiden sich in Stimmung, Farbe und Aufbau. Einfach anklicken und durchklicken, am Computer oder am Handy.</p></header>
-<main class="raster"><a class="karte" href="klar/index.html">
-  <span class="bild"><img src="bilder/klar.jpg" alt="Startseite der Variante Klar" loading="lazy"></span>
-  <span class="text"><span class="nr">Variante 1</span><b>Klar</b><em>Hell, ruhig, zeitlos.</em><span class="lang">Papierweiß als Grund, ein großes Foto zum Einstieg, dazu Navy und Kupfer aus dem Logo. Die klassische Variante: Räume, Bilder und Essen stehen im Vordergrund.</span><span class="los">Ansehen</span></span></a><a class="karte salbei" href="salbei/index.html">
-  <span class="bild"><img src="bilder/salbei.jpg" alt="Startseite der Variante Salbei" loading="lazy"></span>
-  <span class="text"><span class="nr">Variante 2</span><b>Salbei</b><em>Die Hausfarbe als Grundton.</em><span class="lang">Die ganze Seite liegt im Salbeigrün der Stuben. Wärmer und wohnlicher, sofort als FERUN erkennbar. Aufbau wie bei Klar.</span><span class="los">Ansehen</span></span></a><a class="karte" href="linie/index.html">
-  <span class="bild"><img src="bilder/linie.jpg" alt="Startseite der Variante Linie" loading="lazy"></span>
-  <span class="text"><span class="nr">Variante 3</span><b>Linie</b><em>Wie ein Bildband.</em><span class="lang">Zum Einstieg zeichnet sich das Haus Strich für Strich, dann öffnet sich das große Bild. Logo in der Mitte, Räume als Verzeichnis, feine Linien und viel Platz für große Bilder. Die kunstvollste Variante.</span><span class="los">Ansehen</span></span></a></main>
-<section class="gemeinsam"><h2>In allen drei Varianten</h2><ul>
-  <li>Sechs Räume mit eigener Seite: Gasthaus, Vinothek, Biergarten, Greißlerei, Bar, Festsaal</li>
-  <li>Wochenkarte mit Gängen zum Durchtippen</li>
-  <li>„Die Alte Post“: das Haus als Zeichnung, alte Aufnahmen, Vorher und Nachher</li>
-  <li>„Tisch reservieren“ als kleines Fenster, von jeder Seite aus</li>
-  <li>Angepasst für Computer, Tablet und Handy</li></ul></section>
-<p class="fuss">Entwurf. Texte, Öffnungszeiten und Preise folgen, die Wochenkarte ist ein Beispiel.</p>
-</body></html>
+<div class="w">
+<header><img src="../assets/logo/FERUN_04_Quer_Blatt_farbig.svg" alt="FERUN Alte Post">
+  <span class="caps kupfer">Vorschau · Stand 7. November 2026</span>
+  <h1>Die Webseite für FERUN.</h1>
+  <p class="intro">Aus den ersten Entwürfen ist eine Webseite geworden. Hier seht Ihr den aktuellen Stand – mit den echten Karten, dem Dezember und dem neuen Bereich für Feste &amp; Feiern. Klickt Euch am besten einmal am Computer und einmal am Handy durch.</p>
+  <a class="knopf" href="klar/index.html">Webseite ansehen</a></header>
+<div class="bilder">
+  <figure><a href="klar/index.html" tabindex="-1" aria-hidden="true"><img src="bilder/start_desktop.jpg" alt="" loading="lazy"></a><figcaption>Am Computer</figcaption></figure>
+  <figure><a href="klar/index.html" tabindex="-1" aria-hidden="true"><img src="bilder/start_handy.jpg" alt="" loading="lazy"></a><figcaption>Am Handy</figcaption></figure></div>
+<section><h2>Die Idee</h2><div>
+  <p>Ruhig wie ein Magazin: viel Weiß, große Bilder, wenig Text. Farben und Schriften kommen aus dem Logo und den gedruckten Karten – Papierweiß, Navy und Kupfer, dazu Cormorant und Montserrat.</p>
+  <p>Das Haus erzählt. Jeder Raum hat eine eigene Seite und einen eigenen Satz. Gäste sollen sehen, warum sie kommen, nicht nur, was es gibt.</p>
+  <p>Und das Wichtigste ist immer nah: Karte, Öffnungszeiten und Tisch reservieren sind von jeder Seite aus einen Klick entfernt.</p></div></section>
+<section><h2>Der Aufbau</h2><div><ul class="aufbau"><li>Startseite</li><li>Gasthaus</li><li>Vinothek</li><li>Biergarten</li><li>Greißlerei</li><li>Bar</li><li>Festsaal</li>
+  <li>Karte</li><li>Feste &amp; Feiern</li><li>Die Alte Post</li><li>Reservieren &amp; Kontakt</li></ul></div></section>
+<section><h2>Das Besondere</h2><ul class="bes"><li><b>Menükärtchen je Raum</b><p>Fahrt mit der Maus über einen Raum: Ein kleines Kärtchen zeigt, was es dort gibt. Am Handy steht es direkt unter dem Bild.</p></li><li><b>Alle Karten als Webseite</b><p>Speisekarte, Z'Mittag, Sonntagsbraten, Wiener Spitzen, Getränke und Wein – gut lesbar am Handy und für Google. Die meisten Restaurants zeigen hier nur PDFs.</p></li><li><b>Feste &amp; Feiern</b><p>Ein eigener Bereich mit Formaten, Beispielmenüs, Räumen und der Broschüre zum Herunterladen. Die Weihnachtsfeiern stehen ganz oben.</p></li><li><b>Im Dezember</b><p>Eröffnung, Weihnachten, Silvester – zweimal – und Neujahr auf einen Blick, direkt auf der Startseite.</p></li><li><b>Reservieren ohne Umweg</b><p>Ein kleines Fenster auf jeder Seite, am Handy eine Leiste zum Anrufen oder Reservieren. Ab 7 Personen rufen wir zurück.</p></li><li><b>Schnell und sauber</b><p>Keine Werbe-Tracker, Schriften vom eigenen Server, ruhige Bewegungen. Wer am Handy „Bewegung reduzieren“ eingestellt hat, sieht alles ohne Animation.</p></li></ul></section>
+<section><h2>Noch in Arbeit</h2><ul class="offen"><li>Preise der Karten freigeben</li><li>Broschüre Feste &amp; Feiern in der fertigen Fassung</li>
+  <li>Fotos aus den fertigen Räumen</li><li>Registergericht, HRB und USt-IdNr. fürs Impressum</li></ul></section>
+<div class="schluss"><span class="caps kupfer">Viel Freude beim Durchklicken</span><a class="knopf" href="klar/index.html">Webseite ansehen</a></div>
+<footer>Entwurf · nicht öffentlich und nicht bei Google zu finden</footer>
+</div></body></html>
