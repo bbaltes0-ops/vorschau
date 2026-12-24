@@ -1,3 +1,28 @@
+/* Stufe: Die Seite rollt frei, das Bild entscheidet erst hinter der Mitte und faehrt dann in EINEM Zug zur naechsten Station.
+   Halb gescrollt heisst: nichts springt. Nie wird die Seite selbst verschoben. nach = wie weit das Bild dem Finger vorher leicht nachgibt */
+window.FSUStufe=(n,T,nach=0)=>{let s=null,r=0,a=0,v=0,t0=0,d=T,pk=0,lt=0,ruhig=true;const L=(x,p,q)=>Math.min(q,Math.max(p,x));
+return{get s(){return s},get r(){return L(r+nach*pk,0,n-1)},get zug(){return pk},reset(){s=null},
+/* roh: Ort auf der Rollstrecke in Stationen; Antwort: true, solange sich etwas bewegt */
+takt(t,roh){roh=L(roh,0,n-1);const dt=Math.min(60,t-lt||16);lt=t;if(s==null){s=Math.round(roh);r=a=s;v=0;t0=t-d;pk=0;ruhig=true}
+let z=s;while(roh>z+.53)z++;while(roh<z-.53)z--;
+if(z!=s){const u=L((t-t0)/d,0,1);v=u<1?(a*(6*u*u-6*u)+v*d*(3*u*u-4*u+1)+s*(6*u-6*u*u))/d:0;a=r+nach*pk;if(nach)pk=0;s=z;t0=t;d=T*(1+.35*(Math.max(1,Math.abs(s-a))-1))*(Math.abs(s-a)<.5?.8:1);ruhig=false}
+const u=L((t-t0)/d,0,1),q=u*u;r=u>=1?s:L(a*(2*q*u-3*q+1)+v*d*(q*u-2*q+u)+s*(3*q-2*q*u),0,n-1);
+if(u>=1&&Math.abs(roh-s)<.03)ruhig=true;
+const p=ruhig?roh-s:0,e=p-pk;pk=Math.abs(e)<.002?p:pk+e*(1-Math.exp(-dt/(ruhig?90:380)));return u<1||pk!=p||!ruhig}}};
+/* Filme: laden der Reihe nach vor, lange bevor man sie sieht, und stehen dann startbereit im ersten Bild */
+window.FSUFilme=(()=>{const D=document,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,spar=navigator.connection?.saveData;const Q=[];let laeuft=false;
+const warte=t=>new Promise(r=>setTimeout(r,t)),bereit=(v,t)=>new Promise(r=>{if(v.readyState>2)return r();const f=()=>{clearTimeout(z);v.removeEventListener('canplay',f);r()},z=setTimeout(f,t);v.addEventListener('canplay',f)});
+/* Zwischen zwei Filmen liegt immer ein Atemzug: Stoppt einer und startet der naechste im selben Moment, faellt die ganze Seite auf halbe Bildrate */
+const LUFT=120;let frei=0;const tor=(v,an)=>{v._will=true;if(!v.paused)return an();const t=performance.now(),w=Math.max(0,frei-t);frei=t+w+LUFT;return w<1?an():warte(w).then(()=>v._will?an():undefined)};
+const eins=async v=>{if(v.readyState>2||!v.paused)return;v.preload='auto';if(v.networkState!=2)v.load();await bereit(v,1500);
+/* iPhone laedt erst beim Abspielen: kurz stumm anspielen und sofort wieder anhalten */
+if(v.readyState<3&&v.paused){v._vor=true;try{await v._play();await bereit(v,2500)}catch(e){}if(v._vor){v._vor=false;v.pause()}}};
+const los=async()=>{if(laeuft)return;laeuft=true;while(Q.length){Q.sort((a,b)=>Math.abs(a.getBoundingClientRect().top)-Math.abs(b.getBoundingClientRect().top));await eins(Q.shift())}laeuft=false};
+const an=()=>{D.querySelectorAll('video').forEach(v=>{if(!v._play){v.muted=true;const an=v.play.bind(v),aus=v.pause.bind(v);v._play=()=>tor(v,an);v.play=()=>{v._vor=false;return v._play()};v.pause=()=>{v._will=false;if(!v.paused)frei=Math.max(frei,performance.now()+LUFT);aus()}}});if(calm)return;
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);(e.target.matches('video')?[e.target]:[...e.target.querySelectorAll('video')]).forEach(v=>Q.push(v))});los()},{rootMargin:spar?'60% 0px':'450% 0px'});
+const h=D.querySelector('video'),start=()=>[...new Set([...D.querySelectorAll('video')].map(v=>v.closest('section')||v))].forEach(s=>io.observe(s));
+/* zuerst der Film, der schon zu sehen ist */
+const oben=h&&h.getBoundingClientRect().top<innerHeight;if(oben){h.preload='auto';bereit(h,3500).then(start)}else start()};an();return{Q}})();
 (()=>{
 const D=document,R=D.documentElement,q=(s,e=D)=>[...e.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),weich=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
@@ -75,14 +100,12 @@ if(BU.length&&!calm&&matchMedia('(hover:hover)').matches){const nach=()=>{sx+=(m
 /* Rasten auf dem Handy: ein Wisch = hoechstens ein Schritt weiter (gleiche Regel wie bei den fuenf Feldern) */
 const rast=(s,n,hp)=>{const o={finger:false,von:null},t=matchMedia('(max-width:860px),(pointer:coarse)');let halt=0;
 o.g=()=>hp.length>1?hp[1].offsetTop-hp[0].offsetTop:0;o.ort=()=>-s.getBoundingClientRect().top/(o.g()||1);o.an=()=>t.matches&&!calm&&getComputedStyle(hp[0]).scrollSnapAlign!='none';
-addEventListener('touchstart',()=>{o.finger=true;if(!o.an())return;const p=o.ort();o.von=p<-.5?-1:p>n-.56?n:Math.round(lim(p,0,n-1))},{passive:true});
-for(const a of['touchend','touchcancel'])addEventListener(a,e=>{if(!e.touches.length)o.finger=false},{passive:true});
-let ru=0;addEventListener('scroll',()=>{clearTimeout(ru);ru=setTimeout(()=>{if(!o.finger)o.von=null},220);if(o.finger||o.von==null||!o.an())return;const p=o.ort(),v=o.von,m=v<n-1&&p>v+1.004?v+1:v>0&&p<v-1.004?v-1:-1;if(m>=0&&!halt){halt=1;R.style.overflow='hidden';scrollTo({top:scrollY+(m-p)*o.g(),behavior:'instant'});setTimeout(()=>{R.style.overflow='';halt=0},70)}},{passive:true});return o};
+return o};
 const glatt=x=>x*x*(3-2*x);
 /* Leistungen: Film fuellt das Bild, dann schiebt sich der Text herein; das naechste Kapitel legt sich darueber */
 q('[data-kapitel]').forEach(s=>{const K=q('.kpt',s),n=K.length,V=K.map(k=>k.querySelector('video')),B=q('.vb',s),hp=q('.hp',s);let stop=calm,sicht=false,k=-1,raf=0,vor=0,cur=null,tm=0;if(!calm)rast(s,n,hp);
 const knopf=()=>B.forEach(b=>{b.classList.toggle('p',stop);b.setAttribute('aria-label',stop?'Filme abspielen':'Filme anhalten')});knopf();
-const spiel=i=>{if(i==k)return;k=i;clearTimeout(tm);V.forEach((v,j)=>{if(v&&j!=i)v.pause()});if(!stop&&sicht)tm=setTimeout(()=>{const v=V[k];if(v){v.preload='auto';v.play().catch(()=>{})}const w=V[k+1];if(w&&w.preload=='none')w.preload='metadata'},120)};
+const spiel=i=>{if(i==k)return;k=i;clearTimeout(tm);V.forEach((v,j)=>{if(v&&j!=i)v.pause()});if(!stop&&sicht)V[k]?.play().catch(()=>{})};
 B.forEach(b=>b.onclick=()=>{stop=!stop;knopf();stop?V.forEach(v=>v?.pause()):V[Math.max(0,k)]?.play().catch(()=>{})});
 if(calm)return;
 const hoch=()=>innerWidth<=860&&innerHeight>innerWidth;
@@ -93,14 +116,14 @@ new IntersectionObserver(([e])=>{sicht=e.isIntersecting;if(sicht){an();const i=k
 s.addEventListener('focusin',e=>{const i=K.indexOf(e.target.closest('.kpt'));if(i>=0&&e.target.matches(':focus-visible')&&i!=k)scrollTo({top:scrollY+s.getBoundingClientRect().top+i*(hp[1].offsetTop-hp[0].offsetTop)+(hoch()?0:innerHeight*.3),behavior:'instant'})})});
 /* Firmen-Buehne: wer dran ist, tritt vor; Klick auf die vordere Szene oeffnet die Firma */
 q('[data-firmen]').forEach(s=>{if(calm)return;const F=q('.fi',s),A=F.map(f=>f.querySelector('.sz')),B=q('.sz .bu',s),W=q('.wo',s),T=q('.fk button',s),n=F.length,hp=q('.hp',s),o=rast(s,n,hp);let cur=0,k=-1,raf=0,vor=0,zu=0,sicht=false;
-const ziel=()=>{if(o.an()){const v=o.von,t=lim(o.ort(),v==null?0:lim(v-1,0,n-1),v==null?n-1:lim(v+1,0,n-1)),a=Math.floor(t);return Math.min(n-1,a+glatt(lim((t-a-.06)/.88)))}const r=s.getBoundingClientRect(),t=lim(-r.top/(r.height-innerHeight||1),0,.9999)*n,a=Math.floor(t);return Math.min(n-1,a+glatt(lim((t-a-.4)/.6)))};
+const stufe=FSUStufe(n,900,0),ziel=()=>{if(o.an())return o.ort();const r=s.getBoundingClientRect();return lim(-r.top/(r.height-innerHeight||1),0,.9999)*n-.5};
 const mal=p=>{const m=innerWidth<=860&&innerHeight>innerWidth,G=m?innerWidth*.86:Math.min(innerWidth*.46,900);A.forEach((f,i)=>{const d=i-p,b=Math.abs(d),a=glatt(Math.max(0,1-b));if(b>1.9){f.style.visibility='hidden';return}f.style.visibility='';f.style.transform=`translate3d(${(d*G).toFixed(1)}px,${(-(1-a)*5).toFixed(2)}svh,0) scale(${(.5+.5*a).toFixed(4)})`;f.style.opacity=(d<0&&!m?lim(1-b*1.7):a+(1-a)*.3*Math.max(0,2-b)).toFixed(3);f.style.zIndex=Math.round(5-b*2)});
 W.forEach((e,i)=>{const d=i-p,a=lim(1-Math.abs(d)*1.7);e.style.visibility=a?'visible':'hidden';if(a){e.style.opacity=a.toFixed(3);e.style.transform=`translate3d(calc(-50% + ${(d*innerWidth*.6).toFixed(1)}px),0,0) scale(${e._s||1})`}});
 const j=Math.round(p);if(j!=k){k=j;F.forEach((c,i)=>c.classList.toggle('on',i==j));T.forEach((c,i)=>{c.classList.toggle('on',i==j);c.setAttribute('aria-pressed',i==j)})}};
 const mass=()=>{const m=innerWidth<=860&&innerHeight>innerWidth;W.forEach(e=>{e._s=Math.min(1,innerWidth*(m?.92:.62)/(e.offsetWidth||1)).toFixed(3)});mal(cur)};D.fonts?.ready.then(mass);
-const lauf=t=>{const dt=Math.min(64,t-vor||16);vor=t;let z=ziel();if(t-zu>170&&!o.finger)z=Math.round(z);cur+=(z-cur)*(1-Math.exp(-dt/(o.an()?70:130)));if(Math.abs(z-cur)<.0006)cur=z;mal(cur);raf=cur==z&&t-zu>220||!sicht?0:requestAnimationFrame(lauf)};
-const an=()=>{zu=performance.now();if(!raf&&sicht){vor=0;raf=requestAnimationFrame(lauf)}};addEventListener('scroll',an,{passive:true});addEventListener('resize',()=>{mass();an()});addEventListener('touchend',an,{passive:true});
-const geh=i=>{o.von=null;const r=s.getBoundingClientRect();scrollTo({top:scrollY+r.top+(o.an()?o.g()*i:(r.height-innerHeight)*(i+.2)/n),behavior:'smooth'})};T.forEach((b,i)=>b.onclick=()=>geh(i));A.forEach((a,i)=>a.addEventListener('click',e=>{if(i!=k){e.preventDefault();e.stopPropagation();geh(i)}}));
+const lauf=t=>{const b=stufe.takt(t,ziel());cur=lim(stufe.r,0,n-1);mal(cur);raf=b&&sicht?requestAnimationFrame(lauf):0};
+const an=()=>{if(!raf&&sicht)raf=requestAnimationFrame(lauf)};addEventListener('scroll',an,{passive:true});addEventListener('resize',()=>{mass();an()});addEventListener('touchend',an,{passive:true});
+const geh=i=>{const r=s.getBoundingClientRect();scrollTo({top:scrollY+r.top+(o.an()?o.g()*i:(r.height-innerHeight)*(i+.2)/n),behavior:'smooth'})};T.forEach((b,i)=>b.onclick=()=>geh(i));A.forEach((a,i)=>a.addEventListener('click',e=>{if(i!=k){e.preventDefault();e.stopPropagation();geh(i)}}));
 new IntersectionObserver(([e])=>{sicht=e.isIntersecting;an()},{rootMargin:'20% 0px'}).observe(s);new IntersectionObserver((e,b)=>{if(e[0].isIntersecting){b.disconnect();q('img',s).forEach(i=>{i.loading='eager';i.decode?.().catch(()=>{})})}},{rootMargin:'1800px 0px'}).observe(s);mass()});
 /* Bereichsseite: Wort auf Breite bringen; die angeklickte Szene fliegt in den neuen Seitenkopf */
 q('.fkopf .wo').forEach(e=>{const f=()=>{const z=parseFloat(getComputedStyle(e).fontSize);e.style.setProperty('--wb',(e.scrollWidth/z).toFixed(3));const b=innerWidth-2*parseFloat(getComputedStyle(D.querySelector('.fkopf .w')).marginLeft||0);e.style.fontSize='';const g=parseFloat(getComputedStyle(e).fontSize),x=e.getBoundingClientRect().width;if(innerWidth>860&&x>b)e.style.fontSize=(g*b/x)+'px'};D.fonts?.ready.then(f);addEventListener('resize',f);if(!calm)addEventListener('scroll',()=>{if(scrollY<innerHeight*1.2)e.style.transform=`translate3d(0,${(scrollY*.22).toFixed(1)}px,0)`},{passive:true})});

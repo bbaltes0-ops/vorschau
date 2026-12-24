@@ -107,7 +107,7 @@ html.intro{overflow:hidden;background:#07090c}
 .b3 .e2{transform:translate3d(calc(clamp(0,1 - (var(--q) - .06)/.28,1)*46vw),0,0)}
 .b3 .e3{transform:translate3d(calc(clamp(0,1 - (var(--q) - .3)/.26,1)*-60vw),0,150px) scale(.85);transform-origin:0 100%;inset:26% auto -6% 25%;width:min(38vw,64vh)}.b3 .e3 img{object-fit:contain;object-position:50% 100%}
 .b3 .e4{transform:translate3d(0,calc(clamp(0,1 - var(--q)/.3,1)*30%),240px) scale(.76)}.b3 .e4 img{object-position:50% 100%}
-.b3 .e5{transform:translate3d(calc((clamp(0,1 - var(--q)/.34,1)*70 - var(--q)*6)*1vw),calc(13vh + clamp(0,(var(--q) - .42)*3,1)*95vh),330px) scale(.67);filter:blur(calc(1px + var(--q)*7px))}
+.b3 .e5{transform:translate3d(calc((clamp(0,1 - var(--q)/.34,1)*70 - var(--q)*6)*1vw),calc(13vh + clamp(0,(var(--q) - .42)*3,1)*95vh),330px) scale(.67)}
 .b3 .sh{z-index:auto;background:radial-gradient(75% 78% at 0 100%,#0f1115f2 20%,#0f111500);opacity:clamp(0,(var(--q) - .5)*5,1)}
 .b3 .t2{opacity:clamp(0,(var(--q) - .66)*7,1);translate:0 calc(clamp(0,1 - (var(--q) - .66)*6,1)*40px)}
 .b3 .e3{opacity:1;translate:0 calc(clamp(0,(var(--q) - .6)*4,1)*120vh)}
@@ -365,3 +365,17 @@ html:not(.js) .kk{transform:none}html:not(.js) .pt .ke{scale:1}html:not(.js) .pt
 /* Geschult: Bild ueber die ganze Breite, Text steht davor */
 .gsh{background:#fff;padding-bottom:clamp(64px,8vw,130px)}.gsh .im{height:min(78vh,50vw)}.gsh .w>div{background:#fff;width:min(620px,100%);margin-top:clamp(-150px,-9vw,-80px);position:relative;padding:clamp(34px,4vw,60px) clamp(28px,4vw,60px) 0 0;margin-left:0}.gsh h2{font-size:clamp(38px,4.4vw,68px)}.gsh .tx>*+*{margin-top:22px}
 .gsh{overflow:hidden;overflow:clip}.gsh .w>div:before{content:"";position:absolute;top:0;bottom:0;right:100%;width:50vw;background:#fff}@media(max-width:860px){.gsh .im{height:auto;aspect-ratio:1/1}.gsh .w>div{margin-top:0;padding-right:0}}
+
+/* Startbild am Handy: Szene als Ganzes, Absperrung links, Mann rechts */
+@media(max-width:860px) and (orientation:portrait){
+.b3 .b{--S:max(166vw,76svh);--ox:calc(var(--S)*-.25);--oy:calc(49svh - var(--S)*.28125);--vx:calc(var(--S)*.405)!important;--vy:calc(var(--oy) + var(--S)*.288)!important;--vxp:calc(var(--S)*.405)!important;--vyp:calc(var(--oy) + var(--S)*.288)!important}
+.b3 .e0,.b3 .e1,.b3 .e2{inset:0}
+.b3 .eb:is(.e0,.e1,.e2) img{position:absolute;object-fit:fill;width:var(--S);height:calc(var(--S)*.5625);left:var(--ox);top:var(--oy)}
+.b3 .eb.e0 img{width:calc(var(--S)*.8);height:calc(var(--S)*1.42222);left:calc(var(--ox) + var(--S)*.14);top:calc(var(--oy) - var(--S)*.45)}
+.b3 .e2{translate:calc(-9vw - var(--q)*4vw) 0}
+.b3 .e5 img{width:160%;object-position:38% 100%}
+.b3 .cam{transform:translate3d(0,0,calc(var(--q)*50px))}
+}
+@media(max-width:860px) and (orientation:portrait) and (max-height:760px){.b3 .b{--oy:calc(45svh - var(--S)*.28125)}}
+/* gleicher Abstand wie scroll-padding-top, damit die Buehne genau am oberen Rand rastet */
+html{--sp:96px}
