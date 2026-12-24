@@ -37,7 +37,7 @@ const strich=(off,von,bis,farbe,br)=>{x.beginPath();for(let i=von;i<=bis;i++){co
 const wisch=(g,f,a)=>{const X=mx(-60,1400,g),v=x.createLinearGradient(X-130,0,X+130,108);v.addColorStop(0,`rgba(${f},${a})`);v.addColorStop(.45,`rgba(${f},${a})`);if(RAIL)v.addColorStop(.62,`rgba(255,206,146,${a*.75})`);v.addColorStop(1,`rgba(${RAIL?'248,152,50':f},0)`);return v};
 
 const mal=()=>{const z=io(lauf0(...Z.z)),g=fl?io((t-fl)/Z.g):0;const[s,X,Y]=g>0?fahrt(S1,T1,S2,T2,g):fahrt(S0,T0,S1,T1,z);
-x.setTransform(Q,0,0,Q,0,0);x.clearRect(0,0,W,H);x.fillStyle=`rgba(${F.bg},${1-si((t-(fl||1e9)-(RAIL?.55:.75))/1)})`;x.fillRect(0,0,W,H);
+x.setTransform(Q,0,0,Q,0,0);x.clearRect(0,0,W,H);{const u=cl((t-(fl||1e9)-1.05)/.75),q=si(cl((u-.28)/.4));F.tx=[86,86,88].map(v=>Math.round(mx(255,v,q))).join();x.fillStyle=`rgba(${F.bg},${1-si(u)})`};x.fillRect(0,0,W,H);
 x.setTransform(Q*s,0,0,Q*s,Q*X,Q*Y);x.lineCap='butt';x.lineJoin='round';
 const m=io(lauf0(...Z.m)),f=si(lauf0(...Z.f)),px=1/s,kopf=mx(sicht0,sicht1,mx(lauf0(...Z.l),si(lauf0(...Z.l)),.55));form(m);
 /* ausserhalb des Logos loest sich die Linie auf */
@@ -66,7 +66,7 @@ let sicht0=0,sicht1=N-1;
 /* nur so viel Strecke fahren, wie man sieht */
 const rand=()=>{const drin=i=>{const X=P[i][0]*S0+T0[0],Y=P[i][1]*S0+T0[1];return X>-60&&X<W+60&&Y>-60&&Y<H+60};let a=0,e=N-1;while(a<i0&&!drin(a))a++;while(e>i1&&!drin(e))e--;sicht0=Math.max(0,a-6);sicht1=Math.min(N-1,e+(RAIL?40:6))};
 const neu=()=>{mass();form(0);rand();mal()};
-const lauf=n=>{const d=vor?Math.min(.034,(n-vor)/1000):0;vor=n;t+=d;if(!fl&&t>Z.e)flug();mal();if(fl&&t>fl+(RAIL?1.55:1.75)){ende();return}raf=requestAnimationFrame(lauf)};
+const lauf=n=>{const d=vor?Math.min(.034,(n-vor)/1000):0;vor=n;t+=d;if(!fl&&t>Z.e)flug();mal();if(fl&&t>fl+1.85){ende();return}raf=requestAnimationFrame(lauf)};
 function flug(){if(fl)return;const h=D.querySelector('.film video');if(h){try{h.currentTime=0}catch(e){}h.play().catch(()=>{})}fl=t;mass();o.classList.add('z');R.classList.add('flug');R.classList.remove('intro')}
 function ende(){if(zu)return;zu=1;cancelAnimationFrame(raf);R.classList.remove('intro','flug');o.remove();removeEventListener('resize',neu)}
 /* Ueberspringen: ruhig ausblenden */
