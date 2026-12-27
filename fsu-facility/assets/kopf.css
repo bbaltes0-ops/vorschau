@@ -1,0 +1,27 @@
+/* Kopf ohne Kasten: Logo und Menue stehen frei, Farbe wechselt genau an der Kante des Untergrunds */
+.kopfrei:not(.mo) .hd,.kopfrei:not(.mo) .hd.s,.kopfrei:not(.mo) .hd.frei,.kopfrei .hd.hk{background:none!important;box-shadow:none!important}
+.kopfrei .hd .lo,.kopfrei .hd.frei .lo,.kopfrei .hd.frei nav,.kopfrei:not(.mo) .hd.frei .bg{background:none!important}
+.kopfrei .hd .lo{position:relative}.kopfrei .hd .lo img{opacity:0!important}
+.kopfrei .lo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:#565658;transition:color .45s}
+.kopfrei .hd [data-k]{transition:color .45s}.kopfrei .hd [data-k=h]{color:var(--n,#15171b)}.kopfrei .hd [data-k=d]{color:#fff}.kopfrei .hd [data-k=d] svg{color:#fff}
+.kopfrei .hd .btn[data-k]{color:var(--n,#15171b)}.kopfrei .hd .mega{color:var(--n,#15171b)}
+.kopfrei .hd.jetzt [data-k],.kopfrei .hd.jetzt svg{transition:none!important}
+.kopfrei .hd.hk{pointer-events:none;visibility:hidden}.kopfrei .hd.hk.an [data-an],.kopfrei .hd.hk.an [data-an] *{visibility:visible}.kopfrei .hd.hk *{transition:none!important}
+.kopfrei.mo .hd.hk,.kopfrei.mo .kopfz{display:none}.kopfrei.flug .hd.hk .lo,.kopfrei.flug .hd .lo svg{visibility:hidden}
+@media(min-width:1241px){.kopfrei .hd.frei .w{height:96px;align-items:center}}.kopfrei .hd.frei .lo{padding:0!important;margin-left:0!important}.kopfrei .hd.frei nav{padding:0!important;margin-right:0!important}
+/* weicher Verlauf statt Balken: Inhalt verschwindet unter dem Kopf, ohne Kante */
+.kopfz{position:fixed;inset:0 0 auto;height:var(--h,170px);--h:170px;z-index:48;pointer-events:none;transition:opacity .45s}.kopfz.weg,.kopfz.f3{opacity:0}
+.kopfz i{position:absolute;top:0;left:0;right:0;--c:255 255 255;height:112px;background:linear-gradient(rgb(var(--c)/.97) 0,rgb(var(--c)/.95) 58%,rgb(var(--c)/.7) 76%,rgb(var(--c)/.24) 92%,rgb(var(--c)/0) 100%)}
+.kopfz i[data-k=d]{--c:21 23 27}
+.kopfz i[data-f="1"]{height:92px;background:linear-gradient(rgb(var(--c)/.8) 0,rgb(var(--c)/.7) 44%,rgb(var(--c)/.4) 68%,rgb(var(--c)/.12) 88%,rgb(var(--c)/0) 100%)}
+.kopfz i[data-f="1"][data-k=d]{height:170px;background:linear-gradient(rgb(var(--c)/.82) 0,rgb(var(--c)/.66) 34%,rgb(var(--c)/.34) 62%,rgb(var(--c)/.1) 84%,rgb(var(--c)/0) 100%)}
+.kopfz i[data-f="2"]{height:150px;background:radial-gradient(ellipse 210px 92px at var(--lx,110px) 44px,rgb(var(--c)/.72) 0,rgb(var(--c)/.5) 42%,rgb(var(--c)/.16) 76%,rgb(var(--c)/0) 100%)}
+.kopfz i.r{left:var(--x,50%)}.kopfz i.l{right:calc(100% - var(--x,50%))}
+@media(max-width:1240px){.kopfz i[data-f="1"]:not([data-k=d]){height:76px}}
+@media(max-width:1080px){.kopfz i{height:92px}.kopfz i[data-f="1"]{height:78px}.kopfz i[data-f="1"][data-k=d]{height:130px}}
+/* Lichtlauf ueber den orangen Bogen, wenn eine neue Szene beginnt */
+.lo .kfg{opacity:0}.lo.kfa .kfg{animation:kfg 1.15s cubic-bezier(.45,.05,.3,1)}@keyframes kfg{0%{opacity:1;transform:translate(-260px,-160px)}85%{opacity:1}100%{opacity:0;transform:translate(560px,430px)}}
+@media(hover:hover){.lo:hover .kfg{animation:kfg 1.15s cubic-bezier(.45,.05,.3,1)}}
+@media(prefers-reduced-motion:reduce){.lo .kfg{animation:none!important}}
+.kopfrei .auftakt .kopfz,.kopfrei.auftakt .kopfz{opacity:0}
+.kopfz i[data-f="m"]{height:93px;background:#fff}

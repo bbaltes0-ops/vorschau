@@ -1,0 +1,48 @@
+/* FSU Facility: Schnee, Hof, Flaechen, Karte */
+.sn{display:none}
+.eb-an .sn{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:55}.eb-an .sn.h{z-index:1}
+.rl{border-radius:50%;background:radial-gradient(closest-side,#ffd48acc 0,#ffb04766 26%,#ff9a2a1f 58%,#ff9a2a00 100%);mix-blend-mode:screen;animation:rl 1.25s linear infinite}@keyframes rl{0%,100%{opacity:.12}18%{opacity:1}34%{opacity:.2}}
+/* Hof */
+.hof .hb{position:relative}.hof .tr{display:none}.hof .hz{display:block;width:100%;height:auto}
+.eb-an .hof .hb{position:absolute}.eb-an .hof .hz{position:absolute;inset:0;width:100%;height:100%;max-width:none}.eb-an .hof .hz+.hz{clip-path:inset(0 100% 0 0)}.eb-an .hof .tr{display:block;position:absolute;will-change:transform;visibility:hidden}.hof .tr img{width:100%;height:100%;max-width:none}
+.hof .rad{position:absolute;background-size:100% 100%;border-radius:50%;will-change:transform}
+/* Flaechen: Filme nebeneinander, das aktive Feld geht auf */
+.dk{background:var(--n);color:#fff}
+.lh{padding-bottom:clamp(20px,3.4vh,40px)}.lh h2{font-size:clamp(34px,4.4vw,68px)}
+.mehr{display:inline-flex;gap:.6em;align-items:center;font-weight:600;margin-top:12px;border-bottom:2px solid var(--o);padding-bottom:5px}.mehr:after{content:"";width:.52em;height:.52em;border:solid;border-width:2px 2px 0 0;rotate:45deg;transition:translate .35s var(--e)}
+.vb{position:absolute;right:var(--pad);z-index:6;width:48px;height:48px;color:#fff;box-shadow:inset 0 0 0 1.5px #fff9;display:grid;place-items:center}.vb:before{content:"";width:12px;height:14px;border:solid currentColor;border-width:0 4px}.vb.p:before{border-width:7px 0 7px 12px;border-color:#0000 #0000 #0000 currentColor;width:0;height:0}
+.lf{height:calc(100vh + var(--az)*54vh)}.lf .st{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:hidden;padding-top:104px}.lf .vb{top:104px}
+.fr{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--n)}.fe{position:relative;display:block;height:46vh;overflow:hidden;text-decoration:none;color:#fff;background:#1E2024}
+.js .fe{position:absolute;left:0;top:0;width:var(--W,100%);height:var(--H,100%);will-change:transform;contain:strict}.js .fe+.fe{border-left:3px solid var(--n)}
+.fb{position:absolute;inset:0;will-change:transform}.fb video,.fb img{display:block;width:100%;height:100%;object-fit:cover}.fs{position:absolute;inset:0;background:#0f1115;opacity:0;will-change:opacity}
+.fe:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0f1115e8 0,#0f111500 62%)}.fe:focus-visible{outline-offset:-4px}
+.fv{position:absolute;z-index:2;left:0;width:var(--C,90px);bottom:clamp(20px,4vh,40px);writing-mode:vertical-rl;rotate:180deg;display:flex;align-items:center;font:600 clamp(24px,2.1vw,36px)/1 BarlowC;white-space:nowrap;opacity:0}
+.fi{position:absolute;z-index:2;left:clamp(16px,2vw,32px);bottom:clamp(20px,4vh,40px);width:min(620px,50vw)}.fi h3{font-size:clamp(34px,4vw,68px);line-height:1;margin-bottom:12px}.fi p{font-size:clamp(18px,1.5vw,23px);line-height:1.4}
+@media(hover:hover){.fe.on:hover .mehr:after{translate:6px}}
+@media(max-width:860px){.lf .st{padding-top:84px}.lf .vb{top:78px}.fe:after{background:linear-gradient(0deg,#0f1115f2 0,#0f1115b8 42%,#0f111500 92%)}.js .fe+.fe{border-left:0;border-top:3px solid var(--n)}.fv{writing-mode:horizontal-tb;rotate:none;left:16px;top:0;bottom:auto;width:auto;height:var(--C,66px);font-size:clamp(22px,6vw,28px)}.fi{width:auto;right:16px}.lh h2{padding-right:60px}}
+@media(max-height:500px) and (orientation:landscape){.lf .st{padding-top:62px}.lf .vb{top:56px;width:40px;height:40px}.js .fe+.fe{border-top:0;border-left:3px solid var(--n)}.fv{writing-mode:vertical-rl;rotate:180deg;left:0;top:auto;bottom:14px;width:var(--C,64px);height:auto;font-size:19px}.fi{right:auto;width:min(440px,46vw);bottom:14px}.fi p{font-size:16px}.fi .mehr{margin-top:6px}}
+.static .lf,html:not(.js) .lf{height:auto}.static .lf .st,html:not(.js) .lf .st{position:relative;height:auto;overflow:visible}.static .fr{min-height:640px}html:not(.js) .vb,html:not(.js) .fv{display:none}html:not(.js) .fr{overflow:visible}
+@media(max-width:860px),(pointer:coarse){.js:not(.static):has(.hp){scroll-snap-type:y proximity}.js:not(.static) .lf{position:relative;height:calc(100vh + (var(--az) - 1)*62vh + 30vh);height:calc(100svh + (var(--az) - 1)*62svh + 30svh)}.js:not(.static) .lf .hp{display:block;position:absolute;left:0;top:calc(var(--i)*62vh);top:calc(var(--i)*62svh);width:1px;height:1px;visibility:hidden;scroll-margin-top:-40px;scroll-snap-align:start;scroll-snap-stop:always}}
+/* Einsatzgebiet: der Eisstern zeigt von Essen in die Staedte, Entfernungen massstaeblich */
+.gg{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,90px);align-items:center}.gg .lead{margin-top:24px}
+.gk2 svg{width:100%;height:auto;overflow:visible}.ri{fill:none;stroke:var(--ln);stroke-width:1.5}.kmt{font:500 19px Barlow,Arial,sans-serif;fill:#6d7077}
+.st6{stroke:var(--o);stroke-width:7;stroke-dasharray:1;stroke-dashoffset:0;fill:none}.or circle{fill:var(--n)}.or text{font:500 34px BarlowC,'Arial Narrow',sans-serif;fill:var(--n)}.es circle{fill:var(--o)}.es text{font:500 58px BarlowC,'Arial Narrow',sans-serif;fill:var(--n)}
+.or text,.es text{paint-order:stroke;stroke:#fff;stroke-width:9px;stroke-linejoin:round}
+.js .gk2.rv .st6{stroke-dashoffset:1;transition:stroke-dashoffset 1.1s calc(.15s + var(--i)*.09s) cubic-bezier(.3,.6,.1,1)}.js .gk2.rv .or{opacity:0;transition:opacity .5s calc(.85s + var(--i)*.09s)}.js .gk2.rv.in .st6{stroke-dashoffset:0}.js .gk2.rv.in .or{opacity:1}
+@media(max-width:860px){.gg{grid-template-columns:minmax(0,1fr)}.or text{font-size:46px}.es text{font-size:70px}.kmt{font-size:27px}.gk2{margin-inline:calc(-.5*var(--pad))}}
+/* Aufmass */
+.auf{padding-top:0}.auf .rb{margin-bottom:clamp(36px,5vw,80px)}@media(max-width:860px){.auf .rb{margin-inline:calc(-1*var(--pad))}}
+@media(prefers-reduced-motion:reduce){.rl{animation:none;opacity:0}.js .gk2.rv .st6{stroke-dashoffset:0}.js .gk2.rv .or{opacity:1}}
+/* Abstand der Sprungliste */
+.lph .kw{margin-top:clamp(28px,3.4vw,52px);padding-bottom:0}
+
+/* flaches Handy quer: das grosse Wort steht neben dem Logo, deshalb dort kein Schleier, nur ein Schimmer am Logo */
+@media(max-height:499px) and (min-aspect-ratio:9/5){.kopfz i.l[data-b=fahrt][data-f="1"]:not([data-k=d]){height:104px;background:radial-gradient(ellipse 130px 62px at var(--lx,80px) 34px,rgb(var(--c)/.72) 0,rgb(var(--c)/.5) 42%,rgb(var(--c)/.16) 76%,rgb(var(--c)/0) 100%)}.kopfz i.r[data-b=fahrt][data-f="1"]:not([data-k=d]){height:100px;background:radial-gradient(ellipse 88px 60px at calc(100% - 38px) 34px,rgb(var(--c)/.82) 0,rgb(var(--c)/.6) 40%,rgb(var(--c)/.18) 76%,rgb(var(--c)/0) 100%)}}
+
+/* Handy: kurzer Weg je Bild, ein normaler Daumenwisch reicht */
+@media(max-width:860px),(pointer:coarse){:root{--sw:36vh;--sw:36svh}
+.eb-an .fahrt2{height:calc(100vh + (var(--az) - 1)*var(--sw));height:calc(100svh + (var(--az) - 1)*var(--sw))}
+.eb-an .ph2{height:calc(100vh + 2*var(--sw));height:calc(100svh + 2*var(--sw))}
+.js:not(.static) .lf{height:calc(100vh + (var(--az) + .4)*var(--sw));height:calc(100svh + (var(--az) + .4)*var(--sw))}
+.eb-an .hp,.js:not(.static) .lf .hp{top:calc(var(--i)*var(--sw))}}
+.js.ohnerast:not(.static):has(.hp){scroll-snap-type:none}

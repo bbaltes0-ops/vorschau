@@ -34,7 +34,7 @@ const menu=o=>{R.classList.toggle('mo',o);bg.setAttribute('aria-expanded',o);bg.
 bg.onclick=()=>menu(!R.classList.contains('mo'));
 D.querySelector('.mm').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&R.classList.contains('mo')){menu(false);bg.focus()}});
-matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches)menu(false)});
+matchMedia('(min-width:1241px)').addEventListener('change',e=>{if(e.matches)menu(false)});
 
 /* Einblenden */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});

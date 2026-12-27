@@ -6,7 +6,7 @@ const weg=()=>{nr++;z.classList.remove('da','dr');F.forEach(f=>f.classList.remov
 addEventListener('pointermove',e=>{if(e.pointerType!='mouse')return;maus=performance.now();if(z.classList.contains('da')||lauf)weg()},{passive:true});
 addEventListener('touchstart',()=>{ruhe=performance.now();weg()},{passive:true});
 const frei=()=>!R.classList.contains('intro')&&!R.classList.contains('flug')&&!D.querySelector('.io')&&!R.classList.contains('auf')&&!D.hidden&&performance.now()-maus>(maus?9000:0)&&performance.now()-ruhe>(ruhe?3000:0)&&!m.contains(D.activeElement);
-const ziel=f=>{const q=f.querySelector('.kn'),k=q.getBoundingClientRect(),b=f.querySelector('.bi').getBoundingClientRect();return k.top>0&&b.top<innerHeight-24?[f.offsetLeft+q.offsetLeft+q.offsetWidth*X,f.offsetTop+q.offsetTop+q.offsetHeight*Y]:null};
+const ziel=f=>{const q=f.querySelector('.kn'),k=q.getBoundingClientRect(),b=f.querySelector('.bi').getBoundingClientRect();return k.top>0&&k.bottom<innerHeight-8&&b.top<innerHeight-24?[f.offsetLeft+q.offsetLeft+q.offsetWidth*X,f.offsetTop+q.offsetTop+q.offsetHeight*Y]:null};
 const hin=(p,t)=>{const v=px==null?[p[0]+(mausda?90:-36),p[1]+110]:[px,py];[px,py]=p;return z.animate([{transform:`translate(${v[0]}px,${v[1]}px)`},{transform:`translate(${p[0]}px,${p[1]}px)`}],{duration:t,easing:'cubic-bezier(.6,0,.15,1)',fill:'forwards'}).finished};
 const runde=async()=>{if(lauf)return;lauf=1;const n=nr,gut=()=>n==nr&&frei();await warte(300);await Promise.allSettled(F.flatMap(f=>f.getAnimations()).map(a=>a.finished));await warte(350);
 for(const f of F){if(!gut())break;const p=ziel(f);if(!p)continue;const neu=!z.classList.contains('da');if(neu)px=null;const w=hin(p,neu?900:1150);z.classList.add('da');await w;if(!gut())break;

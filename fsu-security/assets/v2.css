@@ -3,6 +3,14 @@
 /* ohne Skript oder mit reduzierter Bewegung: ganze Fotos untereinander */
 .gz img{width:100%;height:auto}.wi,.pk{display:none}.sz .we{padding:22px var(--pad) 40px}.tks{display:none}
 html:not(.js) .sz:first-child,.js.calm .sz:first-child{padding-top:96px}
+
+/* Weniger Bewegung oder ohne Skript: Foto, Wort und Text je Szene untereinander */
+.js.calm .fahrt2 .bb,html:not(.js) .fahrt2 .bb{display:flex;flex-direction:column}
+.js.calm .fahrt2 :is(.foto,.tks),html:not(.js) .fahrt2 :is(.foto,.tks){display:contents}
+.js.calm .sz .we,html:not(.js) .sz .we{padding-bottom:0}
+.js.calm .sz .wo,html:not(.js) .sz .wo{font-size:clamp(46px,8vw,112px);line-height:1;white-space:normal}
+.js.calm .fahrt2 .tk,html:not(.js) .fahrt2 .tk{position:static;width:auto;max-width:760px;padding:14px var(--pad) 56px}
+.fahrt2 .sz:nth-child(1){order:2}.fahrt2 .tk:nth-child(1){order:3}.fahrt2 .sz:nth-child(2){order:4}.fahrt2 .tk:nth-child(2){order:5}.fahrt2 .sz:nth-child(3){order:6}.fahrt2 .tk:nth-child(3){order:7}.fahrt2 .sz:nth-child(4){order:8}.fahrt2 .tk:nth-child(4){order:9}.fahrt2 .sz:nth-child(5){order:10}.fahrt2 .tk:nth-child(5){order:11}.fahrt2 .sz:nth-child(6){order:12}.fahrt2 .tk:nth-child(6){order:13}.fahrt2 .sz:nth-child(7){order:14}.fahrt2 .tk:nth-child(7){order:15}.fahrt2 .sz:nth-child(8){order:16}.fahrt2 .tk:nth-child(8){order:17}
 /* Buehne */
 .eb-an .fahrt2{height:calc(100vh + (var(--az) - 1)*85vh)}
 .eb-an .bb{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;background:#fff}

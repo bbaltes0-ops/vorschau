@@ -98,14 +98,16 @@ if(bu&&!calm){
     if(i==0&&p<=.0005||i==0&&auftakt<1)wl[0].steig(auftakt*(1-ss(st(p,.1,.3))));
     tk.forEach((e,k)=>{const o=1-ss(st(Math.abs(r-k),.1,.2));if(e.o!==o){e.o=o;e.style.setProperty('--o1',o.toFixed(3));e.style.visibility=o>.01?'visible':'hidden';e.inert=o<.5}});
     const n=Math.round(r);if(bu.n!==n){bu.n=n;kn.forEach((b,k)=>{b.classList.toggle('on',k==n);k==n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});laden(n)}};
-  const laden=n=>{[n,n+1,n-1,n+2].forEach((k,o)=>{const w=wl[k];if(w)setTimeout(()=>w.lade(),o*60)});};
+  /* erst die Szene, die man sieht, dann die Nachbarn */
+  const laden=n=>{Promise.race([wl[n]?wl[n].lade():0,new Promise(f=>setTimeout(f,4000))]).then(()=>[n+1,n-1,n+2].forEach((k,o)=>{const w=wl[k];if(w)setTimeout(()=>w.lade(),o*60)}))};
 
   /* Die Seite rollt frei (auf dem Handy rastet sie von allein). Das Bild wechselt erst hinter der Mitte und dann in einem Zug */
   let ruh=0;const stufe=FSUStufe(N,tipp?1350:1700);addEventListener('scroll',()=>{ruh=performance.now()},{passive:true});
   const zu=k=>scrollTo({top:bu.getBoundingClientRect().top+scrollY+k*schritt,behavior:'smooth'});
   kn.forEach((b,k)=>b.onclick=()=>zu(k));bu.zu=zu;
   if(!tipp)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-  const uhr=t=>{requestAnimationFrame(uhr);const dt=Math.min(.05,(t-letzt)/1000);letzt=t;const y=-bu.getBoundingClientRect().top;if(y>schritt*(N-1)+innerHeight*1.1){stufe.reset();r=-1;return}
+  const uhr=t=>{requestAnimationFrame(uhr);const dt=Math.min(.05,(t-letzt)/1000);letzt=t;const y=-bu.getBoundingClientRect().top;/* Einstieg mitten auf der Seite: kein Auftakt, Kopf und Text sofort */if(auftakt<1&&!auf&&y>schritt*.5&&!R.classList.contains('intro')){auftakt=1;R.classList.remove('auftakt');setTimeout(()=>laden(0),1500)}
+    if(y>schritt*(N-1)+innerHeight*1.1){stufe.reset();r=-1;return}
     let m=stufe.takt(t,y/schritt);const neu=stufe.r;GIB=.07*stufe.zug;
     if(!tipp){const a=mx,b=my;mx+=(tx-mx)*Math.min(1,dt*4);my+=(ty-my)*Math.min(1,dt*4);m=m||Math.abs(a-mx)+Math.abs(b-my)>.0002}
     if((window.FSUI??1)<1)m=true;if(auftakt<1&&wl[0].da&&t-t0>250&&!R.classList.contains('intro')){auftakt=auftakt||.0001;auf=auf||t;auftakt=sss(lim((t-auf)/1300));m=true;if(auftakt>=1)R.classList.remove('auftakt')}
@@ -119,7 +121,7 @@ if(bu&&!calm){
       pb.forEach((e,i)=>{if(!i)return;const u=ss(st(c-(i-1),.16,.84));e.style.clipPath=`inset(${((1-u)*100).toFixed(2)}% 0 0 0)`;e.style.visibility=u>0?'visible':'hidden'});
       pt.forEach((e,i)=>{const o=1-ss(st(Math.abs(c-i),.2,.34));e.style.setProperty('--o1',o.toFixed(3));e.style.visibility=o>.01?'visible':'hidden'})};requestAnimationFrame(z)}
   R.classList.add('eb-an','auftakt');mass();let bw=innerWidth,bh=innerHeight;
-  addEventListener('resize',()=>{if(tipp&&innerWidth==bw&&Math.abs(innerHeight-bh)<130)return;bw=innerWidth;bh=innerHeight;mass();laden(Math.max(0,Math.round(r)))});
+  addEventListener('resize',()=>{if(tipp&&innerWidth==bw&&Math.abs(innerHeight-bh)<130)return;bw=innerWidth;bh=innerHeight;const n=Math.max(0,Math.round(r));mass();bu.n=-1;laden(n)});
   D.fonts.ready.then(()=>{wl.forEach(w=>w.em=0);mass()});setTimeout(()=>{if(auftakt<1&&!auf)R.classList.remove('auftakt')},16000);
   for(const k in W)W[k].src=W[k].dataset.src;
   requestAnimationFrame(uhr);window.FAHRT2={wl,get r(){return r},zu,mass};

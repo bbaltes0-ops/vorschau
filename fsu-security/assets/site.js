@@ -32,7 +32,7 @@ const menu=o=>{R.classList.toggle('mo',o);bg.setAttribute('aria-expanded',o);bg.
 bg.onclick=()=>menu(!R.classList.contains('mo'));
 D.querySelector('.mm').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&R.classList.contains('mo')){menu(false);bg.focus()}});
-matchMedia('(min-width:821px)').addEventListener('change',e=>{if(e.matches)menu(false)});
+matchMedia('(min-width:1241px)').addEventListener('change',e=>{if(e.matches)menu(false)});
 
 /* Einblenden */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
@@ -128,8 +128,9 @@ q('.fkopf .wo').forEach(e=>{const f=()=>{const z=parseFloat(getComputedStyle(e).
 q('[data-ziel] .bu').forEach(e=>e.style.viewTransitionName='szene');
 q('a[data-szene]').forEach(a=>a.addEventListener('click',()=>{const h=a.closest('.fi,.co,.wei'),b=h&&h.querySelector('.bu');if(!b)return;q('.bu').forEach(x=>x.style.viewTransitionName='');b.style.viewTransitionName='szene'}));
 /* Scrollen */
-let tk=0,y0=0;
-const bild=()=>{tk=0;const y=scrollY;hd.classList.toggle('s',y>40);if(Math.abs(y-y0)>6){hd.classList.toggle('up',y>y0&&y>innerHeight*.9&&!hd.contains(D.activeElement));y0=y}welt();ort();buehnen()};
+let tk=0,y0=0,sprung=location.hash?performance.now()+1800:0;addEventListener('hashchange',()=>{sprung=performance.now()+1500;hd.classList.remove('up')});D.addEventListener('click',e=>{if(e.target.closest('a[href*="#"]'))sprung=performance.now()+1500});
+
+const bild=()=>{tk=0;const y=scrollY;hd.classList.toggle('s',y>40);/* Kopf: weg beim Weiterlesen, zurueck erst nach deutlichem Zurueckrollen (Einrasten zaehlt nicht). Nach einem Sprung im Menue bleibt er stehen */if(performance.now()<sprung){hd.classList.remove('up');y0=y}else if(y<innerHeight*.9){hd.classList.remove('up');y0=y}else if(y-y0>6){if(!hd.contains(D.activeElement))hd.classList.add('up');y0=y}else if(y0-y>56){hd.classList.remove('up');y0=y}welt();ort();buehnen()};
 const ruf=()=>{tk||=requestAnimationFrame(bild)};
 addEventListener('scroll',ruf,{passive:true});addEventListener('resize',ruf);bild();
 })();
