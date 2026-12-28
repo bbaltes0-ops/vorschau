@@ -379,3 +379,5 @@ html:not(.js) .kk{transform:none}html:not(.js) .pt .ke{scale:1}html:not(.js) .pt
 @media(max-width:860px) and (orientation:portrait) and (max-height:760px){.b3 .b{--oy:calc(45svh - var(--S)*.28125)}}
 /* gleicher Abstand wie scroll-padding-top, damit die Buehne genau am oberen Rand rastet */
 html{--sp:96px}
+/*P28<*/.js:not(.static) .kap>.hp:not(:last-of-type){scroll-margin-top:calc(-30vh - 96px)}@media(max-width:860px) and (orientation:portrait){.js:not(.static) .kap>.hp:not(:last-of-type){scroll-margin-top:-96px}}
+.ex .tl li{transition:opacity .2s,translate .6s var(--e)}.ex .tl li.on{transition:opacity .4s .24s,translate .6s .2s var(--e)}/*>P28*/

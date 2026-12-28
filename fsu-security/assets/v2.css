@@ -72,3 +72,7 @@ html:not(.mo) .hd.frei .bg{background:#fff;margin-right:-8px}
 @media(max-aspect-ratio:4/5){.fahrt2 .scw.neben,.fahrt2 .scw.neben.li{left:auto;right:calc(var(--pad) - 6px);bottom:max(14px,env(safe-area-inset-bottom));padding:4px 6px;gap:12px;font-size:21px}.fahrt2 .scw.neben svg{height:76px}}
 @media(max-aspect-ratio:4/5) and (max-height:700px){.fahrt2 .scw.neben svg{height:58px}.fahrt2 .scw.neben{font-size:19px;bottom:8px}}
 @media(max-width:350px){.fahrt2 .scw.neben span{display:none}}
+/*P28<*/@media(max-width:860px){.lz2{scroll-margin-top:4px}}
+@media(max-width:860px),(pointer:coarse){.eb-an .ph2{height:224vh;height:224svh}}
+.lph .kw{margin-top:clamp(28px,3.4vw,52px);padding-bottom:0}
+@media(max-width:860px){.anp .gr a{display:inline-block;padding:5px 0}}/*>P28*/

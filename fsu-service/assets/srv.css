@@ -71,3 +71,4 @@
 .ft0 li a,.grp h2 a{display:inline-block;padding-block:5px}@media(max-height:500px) and (orientation:landscape){.lf .vb{width:44px;height:44px;top:52px}}
 /* Leistungen: vorab klaeren */
 .ltx h3{font-size:24px;margin:30px 0 8px}.ltx .vo li{border:0;padding:5px 0 5px 24px;position:relative;font-weight:400}.ltx .vo li:last-child{border:0}.ltx .vo li:before{content:"";position:absolute;left:0;top:15px;width:12px;height:3px;background:var(--o)}
+/*P28<*/@media(max-width:860px) and (orientation:portrait){.js:not(.static) .lf .fe:last-of-type .fi{bottom:56px}}@media(max-width:860px){.lz2{scroll-margin-top:4px}}/*>P28*/

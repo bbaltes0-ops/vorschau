@@ -11,7 +11,7 @@
 @media(min-width:1241px){.kopfrei .hd.frei .w{height:96px;align-items:center}}.kopfrei .hd.frei .lo{padding:0!important;margin-left:0!important}.kopfrei .hd.frei nav{padding:0!important;margin-right:0!important}
 /* weicher Verlauf statt Balken: Inhalt verschwindet unter dem Kopf, ohne Kante */
 .kopfz{position:fixed;inset:0 0 auto;height:var(--h,170px);--h:170px;z-index:48;pointer-events:none;transition:opacity .45s}.kopfz.weg,.kopfz.f3{opacity:0}
-.kopfz i{position:absolute;top:0;left:0;right:0;--c:255 255 255;height:112px;background:linear-gradient(rgb(var(--c)/.97) 0,rgb(var(--c)/.95) 58%,rgb(var(--c)/.7) 76%,rgb(var(--c)/.24) 92%,rgb(var(--c)/0) 100%)}
+.kopfz i{position:absolute;top:0;left:0;right:0;--c:255 255 255;height:112px;background:linear-gradient(rgb(var(--c)/1) 0,rgb(var(--c)/.99) 62%,rgb(var(--c)/.9) 78%,rgb(var(--c)/.34) 93%,rgb(var(--c)/0) 100%)}
 .kopfz i[data-k=d]{--c:21 23 27}
 .kopfz i[data-f="1"]{height:92px;background:linear-gradient(rgb(var(--c)/.8) 0,rgb(var(--c)/.7) 44%,rgb(var(--c)/.4) 68%,rgb(var(--c)/.12) 88%,rgb(var(--c)/0) 100%)}
 .kopfz i[data-f="1"][data-k=d]{height:170px;background:linear-gradient(rgb(var(--c)/.82) 0,rgb(var(--c)/.66) 34%,rgb(var(--c)/.34) 62%,rgb(var(--c)/.1) 84%,rgb(var(--c)/0) 100%)}

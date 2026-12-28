@@ -11,7 +11,7 @@ const st=D.createElement('style');st.textContent=`
 .shw:focus-visible{outline:2px solid currentColor;outline-offset:0}
 .shw .p{animation:swP 1.7s cubic-bezier(.45,0,.35,1) infinite}@keyframes swP{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
 .shw:not(.da) .p{animation-play-state:paused}
-.lf .shw{left:62%}@media(max-width:860px) and (orientation:portrait){.lf .shw{left:auto;right:4px;bottom:0;translate:0;flex-direction:row;gap:9px;height:var(--C,56px);padding:0 14px}}
+.lf .shw{left:62%}.lf .shw.letz{left:auto;right:clamp(14px,4vw,80px);translate:0}@media(max-width:860px) and (orientation:portrait){.lf .shw,.lf .shw.letz{left:auto;right:4px;bottom:0;translate:0;flex-direction:row;gap:9px;height:var(--C,56px);padding:0 14px}}
 @media(min-width:861px) and (min-height:561px){.shw{font-size:21px;gap:8px}.shw svg{width:19px;height:28px}}
 @media(max-height:560px){.shw{font-size:16px;padding:8px 18px;gap:5px}.shw svg{width:13px;height:20px}}
 .intro .shw,.auftakt .shw{visibility:hidden!important}`;D.head.append(st);
@@ -34,7 +34,7 @@ for(const b of B){const r=b.o.getBoundingClientRect(),steht=r.top<=30&&r.bottom>
  if(b.bis){if(t>b.bis)weg(b);continue}
  const i=b.i();if(i==null||t-ruh<380)continue;
  if(i!=b.bild){b.bild=i;b.ab=t+(erst?500:150)}
- if(t>=b.ab){b.bis=t+(erst?5200:2600);farbe(b,i);b.e.classList.add('da')}}};
+ if(t>=b.ab){b.bis=t+(erst?5200:2600);farbe(b,i);b.e.classList.toggle('letz',i==b.n-1);b.e.classList.add('da')}}};
 setInterval(pruef,120);
 /* Antippen: ein Bild weiter, nach dem letzten aus der Buehne hinaus */
 B.forEach(b=>b.e.onclick=v=>{v.preventDefault();v.stopPropagation();const r=b.o.getBoundingClientRect(),i=(b.i()??0)+1,hp=b.o.querySelectorAll('.hp'),weit=r.height-innerHeight;

@@ -39,7 +39,7 @@ class Welt{
   /* z: wie weit die Kamera hineingefahren ist, x/y: seitlich */
   cam(z,x=0,y=0){z+=GIB;for(const e of this.e){const s=1/(1-Math.min(.945,z*e.d));e.s=s;e.ty=-y*e.d*s*this.VH;e.i.style.transform=`translate3d(${(-x*e.d*s*this.VW).toFixed(2)}px,${e.ty.toFixed(2)}px,0) scale(${s.toFixed(5)})`}
     if(this.wort){const s=1+z*.05;this.wort.style.transform=`translate(-50%,-50%) translate3d(${(-x*.05*this.VW).toFixed(2)}px,${(-y*.05*this.VH).toFixed(2)}px,0) scale(${s.toFixed(4)})`}}
-  zeig(v){if(this.an!==v){this.an=v;this.el.parentNode.style.visibility=v?'visible':'hidden'}}
+  zeig(v){if(!v)this.steig(0);if(this.an!==v){this.an=v;this.el.parentNode.style.visibility=v?'visible':'hidden'}}
   /* Wort steigt hinter der Kante hoch (0 unten, 1 oben) */
   steig(v){if(!this.wort)return;if(this.wv!==v){this.wv=v;this.wort.firstElementChild.style.transform=`translate3d(0,${((1-v)*128).toFixed(2)}%,0)`;this.wort.style.visibility=v>.002?'visible':'hidden'}}
 }

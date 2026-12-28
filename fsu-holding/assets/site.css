@@ -126,3 +126,5 @@ html.intro{overflow:hidden}
 .wei{display:block;background:#f1f2f4;text-decoration:none;overflow:hidden;overflow:clip}.wei .w{display:grid;grid-template-columns:5fr 6fr;align-items:center;gap:32px;padding:clamp(28px,3.4vw,56px) 0}.wei span{display:inline-flex;gap:.7em;align-items:center}.wei span:after{content:"";width:.5em;height:.5em;border:solid currentColor;border-width:2px 2px 0 0;rotate:45deg;transition:translate .35s var(--e)}.wei:hover span:after{translate:6px}.wei b{display:block;font:500 clamp(42px,6.4vw,112px)/1 BarlowC;letter-spacing:-.012em;margin-top:14px;text-wrap:balance}@media(max-width:860px){.wei .w{grid-template-columns:minmax(0,1fr)}}.wei+.ft0{border:0}
 .co .btn{margin-top:26px}
 @media(max-width:860px),(pointer:coarse){.js:not(.calm):has(.hp){scroll-snap-type:y proximity}}
+/*P28<*/@media(hover:none){.btn:hover{background-position:100% 0;color:var(--n)}}
+@media(orientation:landscape) and (max-height:520px){.fkopf>.wo{top:86px;font-size:min(calc((100vw - 2*var(--pad))/var(--wb,5)),30vh);font-size:min(calc((100vw - 2*var(--pad))/var(--wb,5)),30svh)}}/*>P28*/

@@ -46,3 +46,8 @@
 .js:not(.static) .lf{height:calc(100vh + (var(--az) + .4)*var(--sw));height:calc(100svh + (var(--az) + .4)*var(--sw))}
 .eb-an .hp,.js:not(.static) .lf .hp{top:calc(var(--i)*var(--sw))}}
 .js.ohnerast:not(.static):has(.hp){scroll-snap-type:none}
+/*P28<*/@media(max-width:860px) and (orientation:portrait){.js:not(.static) .lf .fe:last-of-type .fi{bottom:56px}}@media(max-width:860px){.lz2{scroll-margin-top:4px}}
+#gebiet{scroll-margin-top:-22px}
+@media(max-width:860px){.gk2{margin-inline:0}.kmt{font-size:33px}}
+@media(max-height:500px) and (orientation:landscape){.gg{grid-template-columns:4fr 7fr;gap:32px}.gk2{margin:0}.gk2 svg{max-height:70vh;max-height:70svh}
+.eb-an #s2.tk,.eb-an #s4.tk,.eb-an #s5.tk{left:auto;right:0;padding-left:34px;padding-right:var(--pad)}}/*>P28*/

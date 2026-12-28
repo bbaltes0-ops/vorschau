@@ -25,7 +25,7 @@ const start=performance.now();let da=0;
 const frei=()=>!R.classList.contains('intro')&&!R.classList.contains('auftakt')&&!R.classList.contains('mo');
 const pruef=()=>{const an=scrollY<24&&frei()&&performance.now()-start>900;if(an&&!da)da=performance.now();if(!an)da=0;b.classList.toggle('da',an)};
 addEventListener('scroll',pruef,{passive:true});setInterval(pruef,400);pruef();
-b.onclick=()=>{const z=me.dataset.klick&&D.querySelector(me.dataset.klick);z?z.click():scrollTo({top:innerHeight*(+me.dataset.weit||1),behavior:ruhig?'auto':'smooth'})};
+b.onclick=()=>{const an=me.dataset.anteil?.split('/'),ae=an&&D.querySelector(an[0]);if(ae){scrollTo({top:scrollY+ae.getBoundingClientRect().top+(ae.offsetHeight-innerHeight)*an[1],behavior:ruhig?'auto':'smooth'});return}const z=me.dataset.klick&&D.querySelector(me.dataset.klick);z?z.click():scrollTo({top:innerHeight*(+me.dataset.weit||1),behavior:ruhig?'auto':'smooth'})};
 /* Holding: Die Kamera ruckt zweimal ein kleines Stueck vor und zurueck, wenn niemand scrollt */
 if(art=='gruppe'&&!ruhig){let n=0,l=0;setInterval(()=>{if(n>1||l||!da||performance.now()-da<(n?7000:3200))return;n++;const t0=performance.now();l=1;const g=t=>{const x=Math.min(1,(t-t0)/2300);if(scrollY>=24||x>=1){window.FSUW=0;l=0;da&&(da=t);return}window.FSUW=.06*Math.sin(Math.PI*x)**2;requestAnimationFrame(g)};requestAnimationFrame(g)},500)}
 })();
