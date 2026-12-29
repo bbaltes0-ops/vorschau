@@ -107,7 +107,7 @@
     '<div class="feld"><label class="caps" for="p-pers">Personen</label><select id="p-pers" name="personen" data-label="Personen">' + pers + '<option>7 oder mehr</option></select></div>' +
     '<div class="feld"><label class="caps" for="p-wo">Wo</label><select id="p-wo" name="bereich" data-label="Wo"><option>Egal</option><option>Tafelstube</option><option>Kaminstube</option><option>Vinothek</option><option>Bar</option></select></div>' +
     '<div class="feld"><label class="caps" for="p-name">Name</label><input id="p-name" name="name" autocomplete="name" required data-label="Name"></div>' +
-    '<div class="feld"><label class="caps" for="p-kontakt">Telefon oder E-Mail</label><input id="p-kontakt" name="kontakt" autocomplete="email" required data-label="Kontakt"></div>' +
+    '<div class="feld"><label class="caps" for="p-kontakt">Telefon oder <span style="white-space:nowrap">E-Mail</span></label><input id="p-kontakt" name="kontakt" autocomplete="email" required data-label="Kontakt"></div>' +
     '<div class="feld voll"><label class="caps" for="p-text">Wünsche (freiwillig)</label><textarea id="p-text" name="wunsch" data-label="Wünsche"></textarea></div>' +
     '<p class="klein voll res-gruppe res-ruhe" hidden></p>' +
     '<p class="klein voll res-gruppe res-zeit" hidden></p>' +
@@ -116,9 +116,9 @@
     '<div class="voll"><button class="knopf voll" type="submit">Anfrage senden</button></div>' +
     '<p class="danke voll" hidden>Danke! Euer E-Mail-Programm öffnet sich mit der fertigen Anfrage. Bitte dort noch auf Senden drücken.</p></form></div>';
   d.body.appendChild(rs);
-  /* Ruhetage: Di + Mi, dazu Ausnahmen aus dem Line-up Januar 2027 (Frank, 23.12.2026). Gilt fuer Fenster und Kontaktseite. */
-  var BESONDERS = {'2027-01-01':'Am 1. Januar gibt es das Neujahrsbuffet von 17 bis 21 Uhr.', '2027-01-04':'zu', '2027-01-05':'zu',
-    '2027-01-06':'Am 6. Januar haben wir geöffnet: Brunch zu Heilige Drei Könige ab 12 Uhr.'};
+  /* Ruhetage: Di + Mi, dazu Ausnahmen aus dem Line-up Januar 2027 (Frank, 28.12.2026). Gilt fuer Fenster und Kontaktseite. */
+  var BESONDERS = {'2026-12-31':'Der Silvesterabend ist abgeschlossen. Dafür nehmen wir keine Reservierungen mehr an.', '2027-01-01':'Am 1. Januar haben wir ab 17 Uhr geöffnet, warme Küche von 17 bis 21 Uhr.', '2027-01-04':'zu', '2027-01-05':'zu',
+    '2027-01-06':'Am 6. Januar haben wir von 12 bis 22 Uhr geöffnet, à la carte mit kleinen Extras zu Heilige Drei Könige.'};
   var tagText = function(w){ if(!w) return ''; var b = BESONDERS[w], t = new Date(w + 'T12:00').getDay();
     if(b === 'zu') return 'Am 4. und 5. Januar haben wir geschlossen. Wählt gern einen anderen Tag.';
     if(b) return b;
@@ -128,7 +128,7 @@
     dat.addEventListener('change', function(){ var x = tagText(this.value); ru.textContent = x; ru.hidden = !x; zeit(); });
     var zeit = function(){ var z = zt.value, x = '';
       if(z && !BESONDERS[dat.value]){ if(z < '12:00' || z > '21:00') x = 'Warme Küche gibt es von 12 bis 14 Uhr und von 18 bis 21 Uhr. Wählt gern eine andere Uhrzeit.';
-        else if(z > '14:00' && z < '18:00') x = 'Zwischen 14 und 18 Uhr gibt es Kaffee und Kuchen und die kleine Karte aus Greißlerei und Bar. Warme Küche wieder ab 18 Uhr.'; }
+        else if(z > '14:00' && z < '18:00') x = 'Zwischen 14 und 18 Uhr gibt es Kaffee und Kuchen und die gemeinsame Karte von Vinothek, Greißlerei und Bar. Warme Küche wieder ab 18 Uhr.'; }
       rz.textContent = x; rz.hidden = !x; };
     zt.addEventListener('change', zeit);
     per.addEventListener('change', function(){ var g = this.value.indexOf('7') === 0; si.hidden = !g; f.dataset.betreff = g ? 'Tischanfrage ab 7 Personen' : 'Tischreservierung'; }); });
