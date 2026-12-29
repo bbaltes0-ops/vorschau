@@ -1212,3 +1212,22 @@ p{margin:0 0 1em;max-width:58ch}
 .k-hier,#termine{scroll-margin-top:var(--kopf)}
 @media (max-width:900px){ .k-hier,#termine{scroll-margin-top:calc(var(--kopf) + env(safe-area-inset-top,0px) - 8px)} }
 .k-hier .hinweis-box{border-left:0;padding:0;margin:0 auto clamp(26px,3vw,38px);text-align:center;text-wrap:balance}
+
+/* 29.12. (Benni): Einblicke in spiegelgleichen Reihen, Text nur unter Weinen und Speisen */
+.g-reihen{display:grid;gap:clamp(12px,1.5vw,22px)}
+.g-reihe{display:grid;gap:clamp(12px,1.5vw,22px);align-items:start}
+.g-breit{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+.g-vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-bild{min-width:0}
+.g-bild .bild{width:100%;height:clamp(230px,26vw,372px);aspect-ratio:auto}
+.g-drei .bild{height:clamp(300px,34vw,486px)}
+.g-reihe:has(.g-text):not(:last-child){margin-bottom:clamp(6px,.8vw,12px)}
+@media (max-width:760px){
+  .g-reihen,.g-reihe{gap:10px}
+  .g-reihe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-bild .bild,.g-drei .bild{height:min(60vw,300px)}
+  .g-breit .g-bild:nth-child(2){grid-column:1/-1;order:3}
+  .g-drei .g-bild:nth-child(3){grid-column:1/-1}
+  .g-drei .g-bild:nth-child(3) .bild{height:auto;aspect-ratio:4/5}
+}
